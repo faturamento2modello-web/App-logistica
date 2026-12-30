@@ -17,15 +17,14 @@
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
 
-    /* Tela de login */
     #login-screen { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 3000; }
-    .login-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; width: 360px; text-align: center; }
+    .login-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; width: 380px; text-align: center; }
     .login-card h1 { font-size: 1.4rem; margin: 0 0 6px; color: var(--accent); }
     .login-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
     .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-size: 0.95rem; font-weight: 600; cursor: pointer; }
     .google-btn:hover { background: var(--bg); }
+    .local-input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; font-size: 0.9rem; }
 
-    /* App */
     #app { display: none; height: 100vh; }
     .layout { display: flex; height: 100vh; }
     aside { width: 260px; background: var(--card); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px; }
@@ -42,7 +41,7 @@
     .stat-label { color: var(--muted); font-size: 0.8rem; }
     .stat-value { font-size: 1.5rem; font-weight: 700; }
     .card-list { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
-    .table-header, .table-row { display: grid; grid-template-columns: 120px 1fr 170px 140px 200px; padding: 15px 20px; align-items: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
+    .table-header, .table-row { display: grid; grid-template-columns: 110px 1fr 150px 110px 260px; padding: 15px 20px; align-items: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
     .table-header { background: var(--bg); font-weight: 600; color: var(--muted); font-size: 0.8rem; }
     .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; display: inline-block; }
     .badge-setor { background: #e0f2fe; color: #0369a1; }
@@ -52,22 +51,33 @@
     .btn { padding: 8px 14px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
     .btn-primary { background: var(--accent); color: white; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 5px 10px; font-size: 0.75rem; }
-    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .reply-badge { background: var(--accent-light); color: var(--accent); font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 100px; }
 
-    /* Chat */
     #chat-box { position: fixed; bottom: 20px; right: 20px; width: 380px; height: 500px; background: var(--card); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid var(--border); display: none; flex-direction: column; z-index: 1000; }
     .chat-header { padding: 15px; background: var(--accent); color: white; border-radius: var(--radius) var(--radius) 0 0; display: flex; justify-content: space-between; align-items: center; }
     .chat-body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
     .msg { padding: 10px; border-radius: 8px; max-width: 85%; font-size: 0.85rem; background: var(--card); border: 1px solid var(--border); }
 
-    /* Modal */
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 2000; }
     .modal-content { background: var(--card); padding: 30px; border-radius: var(--radius); width: 450px; max-width: 92vw; }
     .modal-content h3 { margin-top: 0; }
     .modal-content input, .modal-content select, .modal-content textarea { width: 100%; padding: 10px; margin-top: 6px; margin-bottom: 15px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: inherit; }
     .modal-content label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .row-btns { display: flex; gap: 10px; }
+
+    /* Modal de resposta */
+    .reply-modal { width: 560px; max-width: 94vw; max-height: 88vh; display: flex; flex-direction: column; }
+    .reply-head { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
+    .reply-desc { font-size: 1rem; font-weight: 600; margin: 6px 0; }
+    .reply-meta { font-size: 0.75rem; color: var(--muted); }
+    .reply-thread { flex: 1; overflow-y: auto; max-height: 320px; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px; margin-bottom: 12px; }
+    .reply-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }
+    .reply-item-head { font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+    .reply-empty { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 20px 0; }
+    .reply-input-row { display: flex; gap: 8px; align-items: flex-end; }
+    .reply-input-row textarea { margin: 0; resize: none; }
   </style>
 </head>
 <body>
@@ -77,9 +87,19 @@
     <div class="login-card">
       <h1><i class="ti ti-building-store"></i> OpsFlow Logística</h1>
       <p>Gestão de pendências e SAC em tempo real</p>
-      <button class="google-btn" id="google-login-btn">
-        <i class="ti ti-brand-google" style="font-size:20px; color:#4285F4;"></i> Entrar com Google
-      </button>
+
+      <div id="google-login-box">
+        <button class="google-btn" id="google-login-btn">
+          <i class="ti ti-brand-google" style="font-size:20px; color:#4285F4;"></i> Entrar com Google
+        </button>
+      </div>
+
+      <div id="file-protocol-warning" style="display:none; margin-top:15px; text-align:left; border-top:1px solid var(--border); padding-top:15px;">
+        <span style="font-size:0.8rem; color:var(--muted);">Para testar localmente (arquivo do computador):</span>
+        <input type="text" id="local-user-input" class="local-input" placeholder="Digite seu nome (ex: Operador Depósito)">
+        <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="localLogin()">Entrar sem Google</button>
+      </div>
+
       <p id="login-error" style="color:var(--danger); margin-top:14px; font-size:0.8rem; display:none;"></p>
     </div>
   </div>
@@ -166,6 +186,28 @@
         </div>
       </div>
     </div>
+
+    <!-- Modal de resposta da pendência -->
+    <div class="modal" id="modal-reply">
+      <div class="modal-content reply-modal">
+        <div class="reply-head">
+          <div class="reply-meta" id="reply-setor-meta">—</div>
+          <div class="reply-desc" id="reply-desc">—</div>
+          <div class="reply-meta" id="reply-author-meta">—</div>
+        </div>
+
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:600; margin-bottom:6px;">RESPOSTAS</div>
+        <div class="reply-thread" id="reply-thread"></div>
+
+        <div class="reply-input-row">
+          <textarea id="reply-input" rows="2" placeholder="Escreva a resposta sobre esta pendência..."></textarea>
+          <button class="btn btn-primary" onclick="sendReply()"><i class="ti ti-send"></i> Responder</button>
+        </div>
+        <div style="text-align:right; margin-top:10px;">
+          <button class="btn btn-outline btn-sm" onclick="closeReplyModal()">Fechar</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <audio id="alarm-sound" src="https://cdn.pixabay.com/audio/2022/03/10/audio_5e02206412.mp3"></audio>
@@ -191,41 +233,56 @@
     let messages = [];
     let lastKnownCount = 0;
     let firstLoad = true;
+    let replyTaskId = null;
 
-    // ---- Login Google ----
+    if (window.location.protocol === 'file:') {
+      document.getElementById('file-protocol-warning').style.display = 'block';
+    }
+
+    function localLogin() {
+      const name = document.getElementById('local-user-input').value.trim() || 'Operador Logística';
+      currentUser = { displayName: name, email: name.toLowerCase().replace(/\s+/g,'') + '@local' };
+      enterApp();
+    }
+
     document.getElementById('google-login-btn').addEventListener('click', () => {
+      if (window.location.protocol === 'file:') {
+        alert('O Google não permite login abrindo o arquivo direto do disco (file://).\nUse a opção "Entrar sem Google" abaixo ou acesse via Render (http/https).');
+        return;
+      }
       const provider = new firebase.auth.GoogleAuthProvider();
       auth.signInWithPopup(provider).catch(err => {
         const el = document.getElementById('login-error');
         el.style.display = 'block';
         if (err.code === 'auth/unauthorized-domain') {
           el.textContent = 'Domínio não autorizado. Adicione o endereço em Authentication → Configurações → Domínios autorizados.';
-        } else if (err.code === 'auth/popup-blocked') {
-          el.textContent = 'O navegador bloqueou o popup. Permita popups e tente novamente.';
-        } else if (err.code === 'auth/operation-not-allowed') {
-          el.textContent = 'Login com Google não está ativado. Ative em Authentication → Método de login → Google.';
         } else {
-          el.textContent = 'Erro: ' + err.message;
+          el.textContent = 'Erro de login: ' + err.message;
         }
       });
     });
 
-    function logout() { auth.signOut(); }
+    function logout() {
+      if (auth.currentUser) auth.signOut();
+      currentUser = null;
+      document.getElementById('login-screen').style.display = 'flex';
+      document.getElementById('app').style.display = 'none';
+    }
 
     auth.onAuthStateChanged(user => {
       if (user) {
         currentUser = user;
-        document.getElementById('login-screen').style.display = 'none';
-        document.getElementById('app').style.display = 'block';
-        document.getElementById('user-name').textContent = user.displayName || user.email;
-        startListeners();
-      } else {
-        document.getElementById('login-screen').style.display = 'flex';
-        document.getElementById('app').style.display = 'none';
+        enterApp();
       }
     });
 
-    // ---- Sincronização em tempo real ----
+    function enterApp() {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      document.getElementById('user-name').textContent = currentUser.displayName || currentUser.email;
+      startListeners();
+    }
+
     function startListeners() {
       db.ref('tasks').on('value', snap => {
         const val = snap.val() || {};
@@ -237,6 +294,7 @@
         lastKnownCount = tasks.length;
         firstLoad = false;
         render();
+        if (replyTaskId) renderReplyThread();
       });
 
       db.ref('messages').on('value', snap => {
@@ -246,7 +304,10 @@
       });
     }
 
-    // ---- Renderização ----
+    function replyCount(t) {
+      return t.replies ? Object.keys(t.replies).length : 0;
+    }
+
     function render() {
       const list = currentTab === 'geral' ? tasks : tasks.filter(t => t.setor === currentTab);
       const p = tasks.filter(t => t.status === 'pendente').length;
@@ -257,27 +318,29 @@
       document.getElementById('st-resolvido').textContent = r;
       document.getElementById('st-total').textContent = tasks.length;
 
-      document.getElementById('task-rows').innerHTML = list.length ? list.map(t => `
+      document.getElementById('task-rows').innerHTML = list.length ? list.map(t => {
+        const rc = replyCount(t);
+        return `
         <div class="table-row">
           <div><span class="badge badge-setor">${esc(t.setor)}</span></div>
           <div style="font-weight:500">${esc(t.desc)}</div>
           <div style="color:var(--muted); font-size:0.8rem">${esc(t.author || '—')}</div>
           <div><span class="badge badge-${t.status}">${t.status}</span></div>
           <div class="actions">
+            <button class="btn btn-outline btn-sm" onclick="openReplyModal('${t.id}')"><i class="ti ti-message-2"></i> Responder${rc ? ' <span class="reply-badge">' + rc + '</span>' : ''}</button>
             ${t.status === 'pendente' ? `<button class="btn btn-primary btn-sm" onclick="updateStatus('${t.id}','analise')">Analisar</button>` : ''}
             ${t.status === 'analise' ? `<button class="btn btn-primary btn-sm" onclick="updateStatus('${t.id}','resolvido')">Resolver</button>` : ''}
             ${t.status === 'resolvido' ? `<span style="color:var(--success); font-size:0.8rem; font-weight:600">Concluído</span>` : ''}
             <button class="btn btn-outline btn-sm" onclick="deleteTask('${t.id}')" title="Excluir"><i class="ti ti-trash"></i></button>
           </div>
-        </div>
-      `).join('') : '<div style="padding:30px; text-align:center; color:var(--muted)">Nenhuma pendência neste setor.</div>';
+        </div>`;
+      }).join('') : '<div style="padding:30px; text-align:center; color:var(--muted)">Nenhuma pendência neste setor.</div>';
     }
 
     function esc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
-    // ---- Ações ----
     function switchTab(tab, el) {
       currentTab = tab;
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -311,7 +374,58 @@
       closeNewModal();
     }
 
-    // ---- Chat ----
+    /* ---------- RESPOSTAS DA PENDÊNCIA ---------- */
+    function openReplyModal(id) {
+      replyTaskId = id;
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('reply-setor-meta').textContent = 'Setor: ' + t.setor.toUpperCase() + ' · Status: ' + t.status.toUpperCase();
+      document.getElementById('reply-desc').textContent = t.desc;
+      document.getElementById('reply-author-meta').textContent = 'Criado por ' + (t.author || '—') + (t.date ? ' em ' + t.date : '');
+      document.getElementById('reply-input').value = '';
+      renderReplyThread();
+      document.getElementById('modal-reply').style.display = 'flex';
+      document.getElementById('reply-input').focus();
+    }
+
+    function closeReplyModal() {
+      document.getElementById('modal-reply').style.display = 'none';
+      replyTaskId = null;
+    }
+
+    function renderReplyThread() {
+      const t = tasks.find(x => x.id === replyTaskId);
+      const thread = document.getElementById('reply-thread');
+      if (!t) return;
+      const replies = t.replies ? Object.entries(t.replies).map(([id, r]) => ({ ...r, id })).sort((a, b) => a.ts - b.ts) : [];
+      if (!replies.length) {
+        thread.innerHTML = '<div class="reply-empty">Ainda não há respostas para esta pendência.</div>';
+        return;
+      }
+      thread.innerHTML = replies.map(r => `
+        <div class="reply-item">
+          <div class="reply-item-head"><strong>${esc(r.author)}</strong> · ${esc(r.time)}</div>
+          <div>${esc(r.text)}</div>
+        </div>
+      `).join('');
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function sendReply() {
+      const input = document.getElementById('reply-input');
+      const text = input.value.trim();
+      if (!text) return;
+      if (!replyTaskId) return;
+      db.ref('tasks/' + replyTaskId + '/replies').push({
+        author: currentUser.displayName || currentUser.email,
+        text,
+        time: new Date().toLocaleString('pt-BR'),
+        ts: Date.now()
+      });
+      input.value = '';
+    }
+
+    /* ---------- CHAT INTERNO ---------- */
     function toggleChatWindow() {
       const box = document.getElementById('chat-box');
       box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
