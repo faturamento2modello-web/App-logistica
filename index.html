@@ -8,6 +8,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
   <style>
     :root {
       --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
@@ -46,17 +47,17 @@
     .stat-label { color: var(--muted); font-size: 0.8rem; }
     .stat-value { font-size: 1.5rem; font-weight: 700; }
     .card-list { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
-    .table-header, .table-row { display: grid; grid-template-columns: 120px 1fr 150px 110px 320px; padding: 15px 20px; align-items: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 8px; }
+    .table-header, .table-row { display: grid; grid-template-columns: 120px 1fr 150px 110px 260px; padding: 15px 20px; align-items: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
     .table-header { background: var(--bg); font-weight: 600; color: var(--muted); font-size: 0.8rem; }
     .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; display: inline-block; }
     .badge-setor { background: #e0f2fe; color: #0369a1; }
     .badge-pendente { background: #fef3c7; color: #b45309; }
     .badge-analise { background: #dbeafe; color: #1d4ed8; }
     .badge-resolvido { background: #d1fae5; color: #047857; }
-    .btn { padding: 8px 12px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.8rem; }
+    .btn { padding: 8px 14px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
     .btn-primary { background: var(--accent); color: white; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 5px 8px; font-size: 0.75rem; }
+    .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
     .actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .reply-badge { background: var(--accent-light); color: var(--accent); font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 100px; }
 
@@ -82,6 +83,7 @@
     .reply-empty { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 20px 0; }
     .reply-input-row { display: flex; gap: 8px; align-items: flex-end; }
     .reply-input-row textarea { margin: 0; resize: none; }
+    .img-preview { max-width: 150px; border-radius: 6px; margin-top: 8px; display: block; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -113,7 +115,7 @@
       </div>
 
       <div id="file-protocol-warning" style="display:none; margin-top:15px; text-align:left; border-top:1px solid var(--border); padding-top:15px;">
-        <span style="font-size:0.8rem; color:var(--muted);">Teste local (arquivo do computador):</span>
+        <span style="font-size:0.8rem; color:var(--muted);">Teste local:</span>
         <input type="text" id="local-user-input" class="login-input" placeholder="Seu nome" style="margin-top:4px; margin-bottom:8px;">
         <button class="btn btn-primary" style="width:100%;" onclick="localLogin()">Entrar sem login</button>
       </div>
@@ -187,7 +189,7 @@
     <div class="modal" id="modal-task">
       <div class="modal-content">
         <h3>Nova Ocorrência / Pendência</h3>
-        <label>Setor Destino (Quem deve resolver)</label>
+        <label>Setor Destino</label>
         <select id="task-setor">
           <option value="controladoria">Controladoria</option>
           <option value="faturamento">Faturamento</option>
@@ -195,6 +197,8 @@
         </select>
         <label>Descrição do Problema</label>
         <textarea id="task-desc" rows="3" placeholder="Ex: NF 238916 - Bucha vegetal faltando 6 unidades..."></textarea>
+        <label>Anexar Foto (Opcional)</label>
+        <input type="file" id="task-file" accept="image/*" style="margin-bottom:15px;">
         <div class="row-btns">
           <button class="btn btn-primary" style="flex:1" onclick="createTask()">Cadastrar Ocorrência</button>
           <button class="btn btn-outline" style="flex:1" onclick="closeNewModal()">Cancelar</button>
@@ -202,7 +206,7 @@
       </div>
     </div>
 
-    <!-- Modal de resposta / transferir setor -->
+    <!-- Modal de resposta -->
     <div class="modal" id="modal-reply">
       <div class="modal-content reply-modal">
         <div class="reply-head">
@@ -212,7 +216,7 @@
         </div>
 
         <div style="background:var(--bg); border:1px solid var(--border); padding:10px; border-radius:8px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <span style="font-size:0.8rem; font-weight:600;">Transferir Setor:</span>
+          <span style="font-size:0.8rem; font-weight:600;">Transferir:</span>
           <select id="transfer-sector-select" style="margin:0; padding:6px; flex:1;">
             <option value="controladoria">Controladoria</option>
             <option value="faturamento">Faturamento</option>
@@ -224,9 +228,12 @@
         <div style="font-size:0.75rem; color:var(--muted); font-weight:600; margin-bottom:6px;">HISTÓRICO E RESPOSTAS</div>
         <div class="reply-thread" id="reply-thread"></div>
 
-        <div class="reply-input-row">
-          <textarea id="reply-input" rows="2" placeholder="Escreva uma resposta ou motivo da transferência..."></textarea>
-          <button class="btn btn-primary" onclick="sendReply()"><i class="ti ti-send"></i> Responder</button>
+        <div class="reply-input-row" style="flex-direction:column; align-items:stretch;">
+          <textarea id="reply-input" rows="2" placeholder="Escreva a resposta ou observação..."></textarea>
+          <div style="display:flex; gap:8px; margin-top:6px; align-items:center;">
+            <input type="file" id="reply-file" accept="image/*" style="flex:1; margin:0;">
+            <button class="btn btn-primary" onclick="sendReply()"><i class="ti ti-send"></i> Enviar</button>
+          </div>
         </div>
         <div style="text-align:right; margin-top:10px;">
           <button class="btn btn-outline btn-sm" onclick="closeReplyModal()">Fechar</button>
@@ -251,6 +258,7 @@
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const db = firebase.database();
+    const storage = firebase.storage();
 
     const SETOR_LABEL = { controladoria: 'Controladoria', faturamento: 'Faturamento', sac: 'SAC' };
 
@@ -263,24 +271,14 @@
     let firstLoad = true;
     let replyTaskId = null;
 
-    if (window.location.protocol === 'file:') {
-      document.getElementById('file-protocol-warning').style.display = 'block';
-    }
+    if (window.location.protocol === 'file:') document.getElementById('file-protocol-warning').style.display = 'block';
 
-    function showLoginError(msg) {
-      const el = document.getElementById('login-error');
-      el.style.display = 'block';
-      el.textContent = msg;
-    }
-
+    function showLoginError(msg) { const el = document.getElementById('login-error'); el.style.display = 'block'; el.textContent = msg; }
     function loginErrorMessage(err) {
       switch (err.code) {
         case 'auth/operation-not-allowed': return 'Login por e-mail não ativado no Firebase.';
-        case 'auth/invalid-credential':
-        case 'auth/wrong-password':
-        case 'auth/user-not-found': return 'E-mail ou senha incorretos.';
+        case 'auth/invalid-credential': case 'auth/wrong-password': case 'auth/user-not-found': return 'E-mail ou senha incorretos.';
         case 'auth/email-already-in-use': return 'Este e-mail já possui conta. Clique em "Entrar".';
-        case 'auth/weak-password': return 'Senha muito curta (mínimo 6 caracteres).';
         default: return 'Erro: ' + err.message;
       }
     }
@@ -290,11 +288,7 @@
       const email = document.getElementById('email-input').value.trim();
       const pw = document.getElementById('password-input').value;
       if (!email || !pw) return showLoginError('Preencha e-mail e senha.');
-      try {
-        await auth.signInWithEmailAndPassword(email, pw);
-      } catch (err) {
-        showLoginError(loginErrorMessage(err));
-      }
+      try { await auth.signInWithEmailAndPassword(email, pw); } catch (err) { showLoginError(loginErrorMessage(err)); }
     }
 
     async function emailSignup() {
@@ -302,45 +296,28 @@
       const email = document.getElementById('email-input').value.trim();
       const pw = document.getElementById('password-input').value;
       if (!email || !pw) return showLoginError('Preencha e-mail e senha.');
-      try {
-        const cred = await auth.createUserWithEmailAndPassword(email, pw);
-        await cred.user.updateProfile({ displayName: email.split('@')[0] });
-      } catch (err) {
-        showLoginError(loginErrorMessage(err));
-      }
+      try { await auth.createUserWithEmailAndPassword(email, pw); } catch (err) { showLoginError(loginErrorMessage(err)); }
     }
 
     function localLogin() {
       userSector = document.getElementById('user-setor-select').value;
-      const name = document.getElementById('local-user-input').value.trim() || 'Operador';
-      currentUser = { displayName: name, email: name.toLowerCase().replace(/\s+/g,'') + '@local' };
+      currentUser = { displayName: document.getElementById('local-user-input').value.trim() || 'Operador', email: 'local@local' };
       enterApp();
     }
 
     document.getElementById('google-login-btn').addEventListener('click', () => {
       userSector = document.getElementById('user-setor-select').value;
-      if (window.location.protocol === 'file:') {
-        alert('O Google não permite login abrindo arquivo direto (file://).\nUse a opção "Entrar sem login" ou acesse via Render.');
-        return;
-      }
+      if (window.location.protocol === 'file:') { alert('Acesse via link (Render/Localhost).'); return; }
       const provider = new firebase.auth.GoogleAuthProvider();
       auth.signInWithPopup(provider).catch(err => showLoginError(loginErrorMessage(err)));
     });
 
     function logout() {
       if (auth.currentUser) auth.signOut();
-      currentUser = null;
-      document.getElementById('login-screen').style.display = 'flex';
-      document.getElementById('app').style.display = 'none';
       location.reload();
     }
 
-    auth.onAuthStateChanged(user => {
-      if (user) {
-        currentUser = user;
-        enterApp();
-      }
-    });
+    auth.onAuthStateChanged(user => { if (user) { currentUser = user; enterApp(); } });
 
     function enterApp() {
       document.getElementById('login-screen').style.display = 'none';
@@ -388,7 +365,7 @@
         return `
         <div class="table-row">
           <div><span class="badge badge-setor">${esc(SETOR_LABEL[t.setor] || t.setor)}</span></div>
-          <div style="font-weight:500">${esc(t.desc)}</div>
+          <div style="font-weight:500">${esc(t.desc)} ${t.img ? '<i class="ti ti-photo" style="color:var(--accent)" title="Contém anexo"></i>' : ''}</div>
           <div style="color:var(--muted); font-size:0.8rem">${esc(t.author || '—')}</div>
           <div><span class="badge badge-${t.status}">${t.status}</span></div>
           <div class="actions">
@@ -402,82 +379,107 @@
       }).join('') : '<div style="padding:30px; text-align:center; color:var(--muted)">Nenhuma pendência neste setor.</div>';
     }
 
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-
-    function switchTab(tab, el) {
-      currentTab = tab;
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('page-title').textContent = tab === 'geral' ? 'Painel Geral de Pendências' : 'Setor: ' + (SETOR_LABEL[tab] || tab);
-      render();
-    }
-
-    function updateStatus(id, status) {
-      db.ref('tasks/' + id).update({ status });
-    }
-
-    function deleteTask(id) {
-      if (confirm('Excluir esta ocorrência?')) db.ref('tasks/' + id).remove();
-    }
-
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function switchTab(tab, el) { currentTab = tab; document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); el.classList.add('active'); document.getElementById('page-title').textContent = tab === 'geral' ? 'Painel Geral' : 'Setor: ' + (SETOR_LABEL[tab] || tab); render(); }
+    function updateStatus(id, status) { db.ref('tasks/' + id).update({ status }); }
+    function deleteTask(id) { if (confirm('Excluir?')) db.ref('tasks/' + id).remove(); }
     function openNewModal() { document.getElementById('modal-task').style.display = 'flex'; }
     function closeNewModal() { document.getElementById('modal-task').style.display = 'none'; }
 
-    function createTask() {
-      const desc = document.getElementById('task-desc').value.trim();
-      if (!desc) return alert('Insira a descrição da ocorrência.');
-      db.ref('tasks').push({
-        setor: document.getElementById('task-setor').value,
-        desc,
-        author: (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')',
-        status: 'pendente',
-        date: new Date().toLocaleString('pt-BR')
-      });
-      document.getElementById('task-desc').value = '';
-      closeNewModal();
+    async function uploadAndSave(file, callback) {
+      if (!file) return callback(null);
+      const storageRef = storage.ref('uploads/' + Date.now() + '_' + file.name);
+      const snapshot = await storageRef.put(file);
+      const downloadUrl = await snapshot.ref.getDownloadURL();
+      callback(downloadUrl);
     }
 
-    /* ---------- TRATAMENTO E TRANSFERÊNCIA ---------- */
+    async function createTask() {
+      const desc = document.getElementById('task-desc').value.trim();
+      const fileInput = document.getElementById('task-file');
+      if (!desc) return alert('Descreva o problema.');
+
+      await uploadAndSave(fileInput.files[0], (imgUrl) => {
+        db.ref('tasks').push({
+          setor: document.getElementById('task-setor').value,
+          desc,
+          img: imgUrl,
+          author: (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')',
+          status: 'pendente',
+          date: new Date().toLocaleString('pt-BR')
+        });
+        document.getElementById('task-desc').value = '';
+        fileInput.value = '';
+        closeNewModal();
+      });
+    }
+
     function openReplyModal(id) {
       replyTaskId = id;
       const t = tasks.find(x => x.id === id);
       if (!t) return;
-      document.getElementById('reply-setor-meta').textContent = 'Setor Atual: ' + (SETOR_LABEL[t.setor] || t.setor).toUpperCase() + ' · Status: ' + t.status.toUpperCase();
+      document.getElementById('reply-setor-meta').textContent = 'Setor Atual: ' + (SETOR_LABEL[t.setor] || t.setor).toUpperCase();
       document.getElementById('reply-desc').textContent = t.desc;
-      document.getElementById('reply-author-meta').textContent = 'Criado por ' + (t.author || '—') + (t.date ? ' em ' + t.date : '');
+      document.getElementById('reply-author-meta').textContent = 'Criado por ' + (t.author || '—');
       document.getElementById('transfer-sector-select').value = t.setor;
-      document.getElementById('reply-input').value = '';
       renderReplyThread();
       document.getElementById('modal-reply').style.display = 'flex';
-      document.getElementById('reply-input').focus();
     }
 
-    function closeReplyModal() {
-      document.getElementById('modal-reply').style.display = 'none';
-      replyTaskId = null;
+    function closeReplyModal() { document.getElementById('modal-reply').style.display = 'none'; replyTaskId = null; }
+
+    function renderReplyThread() {
+      const t = tasks.find(x => x.id === replyTaskId);
+      const thread = document.getElementById('reply-thread');
+      if (!t) return;
+      let html = t.img ? `<div style="margin-bottom:8px;"><a href="${t.img}" target="_blank"><img src="${t.img}" class="img-preview" alt="Anexo"></a></div>` : '';
+      const replies = t.replies ? Object.entries(t.replies).map(([id, r]) => ({ ...r, id })).sort((a, b) => a.ts - b.ts) : [];
+      if (!replies.length && !t.img) {
+        thread.innerHTML = '<div class="reply-empty">Sem histórico ou anexos.</div>';
+        return;
+      }
+      html += replies.map(r => `
+        <div class="reply-item">
+          <div class="reply-item-head"><strong>${esc(r.author)}</strong> · ${esc(r.time)}</div>
+          <div>${esc(r.text)}</div>
+          ${r.img ? `<div style="margin-top:6px;"><a href="${r.img}" target="_blank"><img src="${r.img}" class="img-preview" alt="Anexo"></a></div>` : ''}
+        </div>
+      `).join('');
+      thread.innerHTML = html;
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    async function sendReply() {
+      const input = document.getElementById('reply-input');
+      const fileInput = document.getElementById('reply-file');
+      const text = input.value.trim();
+      const file = fileInput.files[0];
+      if (!text && !file) return;
+
+      await uploadAndSave(file, (imgUrl) => {
+        db.ref('tasks/' + replyTaskId + '/replies').push({
+          author: (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')',
+          text,
+          img: imgUrl,
+          time: new Date().toLocaleString('pt-BR'),
+          ts: Date.now()
+        });
+        input.value = '';
+        fileInput.value = '';
+        renderReplyThread();
+      });
     }
 
     function transferTaskSector() {
-      if (!replyTaskId) return;
       const newSector = document.getElementById('transfer-sector-select').value;
       const t = tasks.find(x => x.id === replyTaskId);
-      if (!t) return;
-
-      if (t.setor === newSector) {
-        alert('Esta ocorrência já está neste setor.');
-        return;
-      }
+      if (!t || t.setor === newSector) return;
 
       const oldLabel = SETOR_LABEL[t.setor] || t.setor;
       const newLabel = SETOR_LABEL[newSector] || newSector;
       const authorName = (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')';
 
-      // Atualiza o setor no banco
       db.ref('tasks/' + replyTaskId).update({ setor: newSector });
-
-      // Adiciona uma mensagem automática no histórico explicando a transferência
       db.ref('tasks/' + replyTaskId + '/replies').push({
         author: authorName,
         text: `🔄 Transferiu a ocorrência do setor [${oldLabel}] para o setor [${newLabel}].`,
@@ -485,47 +487,11 @@
         ts: Date.now()
       });
 
-      alert(`Ocorrência transferida com sucesso para ${newLabel}!`);
+      alert(`Transferido para ${newLabel} com sucesso!`);
       closeReplyModal();
     }
 
-    function renderReplyThread() {
-      const t = tasks.find(x => x.id === replyTaskId);
-      const thread = document.getElementById('reply-thread');
-      if (!t) return;
-      const replies = t.replies ? Object.entries(t.replies).map(([id, r]) => ({ ...r, id })).sort((a, b) => a.ts - b.ts) : [];
-      if (!replies.length) {
-        thread.innerHTML = '<div class="reply-empty">Ainda não há interações nesta ocorrência.</div>';
-        return;
-      }
-      thread.innerHTML = replies.map(r => `
-        <div class="reply-item">
-          <div class="reply-item-head"><strong>${esc(r.author)}</strong> · ${esc(r.time)}</div>
-          <div>${esc(r.text)}</div>
-        </div>
-      `).join('');
-      thread.scrollTop = thread.scrollHeight;
-    }
-
-    function sendReply() {
-      const input = document.getElementById('reply-input');
-      const text = input.value.trim();
-      if (!text || !replyTaskId) return;
-      db.ref('tasks/' + replyTaskId + '/replies').push({
-        author: (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')',
-        text,
-        time: new Date().toLocaleString('pt-BR'),
-        ts: Date.now()
-      });
-      input.value = '';
-    }
-
-    /* ---------- CHAT ---------- */
-    function toggleChatWindow() {
-      const box = document.getElementById('chat-box');
-      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
-    }
-
+    function toggleChatWindow() { const box = document.getElementById('chat-box'); box.style.display = box.style.display === 'flex' ? 'none' : 'flex'; }
     function sendChatMessage() {
       const inp = document.getElementById('chat-input');
       const text = inp.value.trim();
