@@ -18,14 +18,14 @@
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
 
     #login-screen { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 3000; overflow-y: auto; }
-    .login-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px 30px; width: 400px; max-width: 94vw; text-align: center; }
+    .login-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px 30px; width: 420px; max-width: 94vw; text-align: center; }
     .login-card h1 { font-size: 1.4rem; margin: 0 0 6px; color: var(--accent); }
-    .login-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 22px; }
+    .login-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 20px; }
     .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-size: 0.95rem; font-weight: 600; cursor: pointer; }
     .google-btn:hover { background: var(--bg); }
-    .login-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.75rem; margin: 18px 0 14px; }
+    .login-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.75rem; margin: 16px 0 12px; }
     .login-divider::before, .login-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-    .login-input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 0.9rem; }
+    .login-input, .login-select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 0.9rem; font-family: inherit; }
     .login-btns { display: flex; gap: 8px; }
     .login-btns button { flex: 1; padding: 10px; }
     .local-input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; font-size: 0.9rem; }
@@ -33,8 +33,8 @@
     #app { display: none; height: 100vh; }
     .layout { display: flex; height: 100vh; }
     aside { width: 260px; background: var(--card); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px; }
-    .logo { font-weight: 700; font-size: 1.2rem; color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
-    .user-line { font-size: 0.8rem; color: var(--muted); margin-bottom: 25px; }
+    .logo { font-weight: 700; font-size: 1.2rem; color: var(--accent); margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+    .user-line { font-size: 0.8rem; color: var(--muted); margin-bottom: 25px; line-height: 1.4; }
     .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius); cursor: pointer; color: var(--muted); font-weight: 500; margin-bottom: 5px; transition: 0.2s; }
     .nav-item:hover, .nav-item.active { background: var(--accent-light); color: var(--accent); }
     main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
@@ -46,18 +46,18 @@
     .stat-label { color: var(--muted); font-size: 0.8rem; }
     .stat-value { font-size: 1.5rem; font-weight: 700; }
     .card-list { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
-    .table-header, .table-row { display: grid; grid-template-columns: 120px 1fr 150px 110px 260px; padding: 15px 20px; align-items: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
+    .table-header, .table-row { display: grid; grid-template-columns: 120px 1fr 150px 110px 320px; padding: 15px 20px; align-items: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 8px; }
     .table-header { background: var(--bg); font-weight: 600; color: var(--muted); font-size: 0.8rem; }
     .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; display: inline-block; }
     .badge-setor { background: #e0f2fe; color: #0369a1; }
     .badge-pendente { background: #fef3c7; color: #b45309; }
     .badge-analise { background: #dbeafe; color: #1d4ed8; }
     .badge-resolvido { background: #d1fae5; color: #047857; }
-    .btn { padding: 8px 14px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+    .btn { padding: 8px 12px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.8rem; }
     .btn-primary { background: var(--accent); color: white; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
-    .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .btn-sm { padding: 5px 8px; font-size: 0.75rem; }
+    .actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .reply-badge { background: var(--accent-light); color: var(--accent); font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 100px; }
 
     #chat-box { position: fixed; bottom: 20px; right: 20px; width: 380px; height: 500px; background: var(--card); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid var(--border); display: none; flex-direction: column; z-index: 1000; }
@@ -92,11 +92,18 @@
       <h1><i class="ti ti-building-store"></i> OpsFlow Logística</h1>
       <p>Gestão de pendências e SAC em tempo real</p>
 
+      <label style="display:block; text-align:left; font-size:0.75rem; color:var(--muted); font-weight:600; margin-bottom:4px;">SEU SETOR NO SISTEMA</label>
+      <select id="user-setor-select" class="login-select">
+        <option value="controladoria">Controladoria</option>
+        <option value="faturamento">Faturamento</option>
+        <option value="sac">SAC</option>
+      </select>
+
       <button class="google-btn" id="google-login-btn">
         <i class="ti ti-brand-google" style="font-size:20px; color:#4285F4;"></i> Entrar com Google
       </button>
 
-      <div class="login-divider">ou entre com qualquer e-mail</div>
+      <div class="login-divider">ou entre com e-mail e senha</div>
 
       <input type="email" id="email-input" class="login-input" placeholder="seu@email.com" autocomplete="email">
       <input type="password" id="password-input" class="login-input" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password">
@@ -106,9 +113,9 @@
       </div>
 
       <div id="file-protocol-warning" style="display:none; margin-top:15px; text-align:left; border-top:1px solid var(--border); padding-top:15px;">
-        <span style="font-size:0.8rem; color:var(--muted);">Para testar localmente (arquivo do computador):</span>
-        <input type="text" id="local-user-input" class="local-input" placeholder="Digite seu nome (ex: Operador)">
-        <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="localLogin()">Entrar sem login</button>
+        <span style="font-size:0.8rem; color:var(--muted);">Teste local (arquivo do computador):</span>
+        <input type="text" id="local-user-input" class="login-input" placeholder="Seu nome" style="margin-top:4px; margin-bottom:8px;">
+        <button class="btn btn-primary" style="width:100%;" onclick="localLogin()">Entrar sem login</button>
       </div>
 
       <p id="login-error" style="color:var(--danger); margin-top:14px; font-size:0.8rem; display:none;"></p>
@@ -120,7 +127,7 @@
     <div class="layout">
       <aside>
         <div class="logo"><i class="ti ti-building-store"></i> OpsFlow Logística</div>
-        <div class="user-line">Usuário: <strong id="user-name">—</strong></div>
+        <div class="user-line">Usuário: <strong id="user-name">—</strong><br>Setor: <strong id="user-sector-badge" style="color:var(--accent)">—</strong></div>
         <div class="nav-item active" data-tab="geral" onclick="switchTab('geral', this)"><i class="ti ti-dashboard"></i> Visão Geral</div>
         <div class="nav-item" data-tab="controladoria" onclick="switchTab('controladoria', this)"><i class="ti ti-shield-check"></i> Controladoria</div>
         <div class="nav-item" data-tab="faturamento" onclick="switchTab('faturamento', this)"><i class="ti ti-receipt"></i> Faturamento</div>
@@ -180,7 +187,7 @@
     <div class="modal" id="modal-task">
       <div class="modal-content">
         <h3>Nova Ocorrência / Pendência</h3>
-        <label>Setor Responsável</label>
+        <label>Setor Destino (Quem deve resolver)</label>
         <select id="task-setor">
           <option value="controladoria">Controladoria</option>
           <option value="faturamento">Faturamento</option>
@@ -195,7 +202,7 @@
       </div>
     </div>
 
-    <!-- Modal de resposta -->
+    <!-- Modal de resposta / transferir setor -->
     <div class="modal" id="modal-reply">
       <div class="modal-content reply-modal">
         <div class="reply-head">
@@ -204,11 +211,21 @@
           <div class="reply-meta" id="reply-author-meta">—</div>
         </div>
 
-        <div style="font-size:0.75rem; color:var(--muted); font-weight:600; margin-bottom:6px;">RESPOSTAS</div>
+        <div style="background:var(--bg); border:1px solid var(--border); padding:10px; border-radius:8px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <span style="font-size:0.8rem; font-weight:600;">Transferir Setor:</span>
+          <select id="transfer-sector-select" style="margin:0; padding:6px; flex:1;">
+            <option value="controladoria">Controladoria</option>
+            <option value="faturamento">Faturamento</option>
+            <option value="sac">SAC</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="transferTaskSector()">Transferir</button>
+        </div>
+
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:600; margin-bottom:6px;">HISTÓRICO E RESPOSTAS</div>
         <div class="reply-thread" id="reply-thread"></div>
 
         <div class="reply-input-row">
-          <textarea id="reply-input" rows="2" placeholder="Escreva a resposta sobre esta pendência..."></textarea>
+          <textarea id="reply-input" rows="2" placeholder="Escreva uma resposta ou motivo da transferência..."></textarea>
           <button class="btn btn-primary" onclick="sendReply()"><i class="ti ti-send"></i> Responder</button>
         </div>
         <div style="text-align:right; margin-top:10px;">
@@ -235,9 +252,10 @@
     const auth = firebase.auth();
     const db = firebase.database();
 
-    const SETOR_LABEL = { controladoria: 'Controladoria', faturamento: 'Faturamento', sac: 'SAC', deposito: 'Controladoria', logistica: 'Logística' };
+    const SETOR_LABEL = { controladoria: 'Controladoria', faturamento: 'Faturamento', sac: 'SAC' };
 
     let currentUser = null;
+    let userSector = 'controladoria';
     let currentTab = 'geral';
     let tasks = [];
     let messages = [];
@@ -257,26 +275,18 @@
 
     function loginErrorMessage(err) {
       switch (err.code) {
-        case 'auth/operation-not-allowed':
-          return 'Login por e-mail não ativado. Ative em Firebase → Authentication → Método de login → E-mail/senha.';
+        case 'auth/operation-not-allowed': return 'Login por e-mail não ativado no Firebase.';
         case 'auth/invalid-credential':
         case 'auth/wrong-password':
-        case 'auth/user-not-found':
-          return 'E-mail ou senha incorretos.';
-        case 'auth/email-already-in-use':
-          return 'Este e-mail já possui conta. Clique em "Entrar".';
-        case 'auth/weak-password':
-          return 'Senha muito curta (mínimo 6 caracteres).';
-        case 'auth/invalid-email':
-          return 'E-mail inválido.';
-        case 'auth/unauthorized-domain':
-          return 'Domínio não autorizado no Firebase (Authentication → Configurações → Domínios autorizados).';
-        default:
-          return 'Erro: ' + err.message;
+        case 'auth/user-not-found': return 'E-mail ou senha incorretos.';
+        case 'auth/email-already-in-use': return 'Este e-mail já possui conta. Clique em "Entrar".';
+        case 'auth/weak-password': return 'Senha muito curta (mínimo 6 caracteres).';
+        default: return 'Erro: ' + err.message;
       }
     }
 
     async function emailLogin() {
+      userSector = document.getElementById('user-setor-select').value;
       const email = document.getElementById('email-input').value.trim();
       const pw = document.getElementById('password-input').value;
       if (!email || !pw) return showLoginError('Preencha e-mail e senha.');
@@ -288,27 +298,29 @@
     }
 
     async function emailSignup() {
+      userSector = document.getElementById('user-setor-select').value;
       const email = document.getElementById('email-input').value.trim();
       const pw = document.getElementById('password-input').value;
       if (!email || !pw) return showLoginError('Preencha e-mail e senha.');
       try {
         const cred = await auth.createUserWithEmailAndPassword(email, pw);
         await cred.user.updateProfile({ displayName: email.split('@')[0] });
-        document.getElementById('user-name').textContent = email.split('@')[0];
       } catch (err) {
         showLoginError(loginErrorMessage(err));
       }
     }
 
     function localLogin() {
-      const name = document.getElementById('local-user-input').value.trim() || 'Operador Logística';
+      userSector = document.getElementById('user-setor-select').value;
+      const name = document.getElementById('local-user-input').value.trim() || 'Operador';
       currentUser = { displayName: name, email: name.toLowerCase().replace(/\s+/g,'') + '@local' };
       enterApp();
     }
 
     document.getElementById('google-login-btn').addEventListener('click', () => {
+      userSector = document.getElementById('user-setor-select').value;
       if (window.location.protocol === 'file:') {
-        alert('O Google não permite login abrindo o arquivo direto do disco (file://).\nUse a opção "Entrar sem login" abaixo ou acesse via Render (http/https).');
+        alert('O Google não permite login abrindo arquivo direto (file://).\nUse a opção "Entrar sem login" ou acesse via Render.');
         return;
       }
       const provider = new firebase.auth.GoogleAuthProvider();
@@ -320,6 +332,7 @@
       currentUser = null;
       document.getElementById('login-screen').style.display = 'flex';
       document.getElementById('app').style.display = 'none';
+      location.reload();
     }
 
     auth.onAuthStateChanged(user => {
@@ -333,6 +346,7 @@
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('app').style.display = 'block';
       document.getElementById('user-name').textContent = currentUser.displayName || currentUser.email;
+      document.getElementById('user-sector-badge').textContent = SETOR_LABEL[userSector] || userSector;
       startListeners();
     }
 
@@ -341,8 +355,10 @@
         const val = snap.val() || {};
         tasks = Object.entries(val).map(([id, t]) => ({ ...t, id }));
         if (!firstLoad && tasks.length > lastKnownCount) {
-          const newest = tasks.find(t => t.status === 'pendente');
-          if (newest) document.getElementById('alarm-sound').play().catch(() => {});
+          const newest = tasks[tasks.length - 1];
+          if (newest && newest.status === 'pendente' && (newest.setor === userSector || userSector === 'geral')) {
+            document.getElementById('alarm-sound').play().catch(() => {});
+          }
         }
         lastKnownCount = tasks.length;
         firstLoad = false;
@@ -357,12 +373,8 @@
       });
     }
 
-    function normSetor(s) { return s === 'deposito' ? 'controladoria' : s; }
-    function setorLabel(s) { return SETOR_LABEL[s] || s; }
-    function replyCount(t) { return t.replies ? Object.keys(t.replies).length : 0; }
-
     function render() {
-      const list = currentTab === 'geral' ? tasks : tasks.filter(t => normSetor(t.setor) === currentTab);
+      const list = currentTab === 'geral' ? tasks : tasks.filter(t => t.setor === currentTab);
       const p = tasks.filter(t => t.status === 'pendente').length;
       const a = tasks.filter(t => t.status === 'analise').length;
       const r = tasks.filter(t => t.status === 'resolvido').length;
@@ -372,15 +384,15 @@
       document.getElementById('st-total').textContent = tasks.length;
 
       document.getElementById('task-rows').innerHTML = list.length ? list.map(t => {
-        const rc = replyCount(t);
+        const rc = t.replies ? Object.keys(t.replies).length : 0;
         return `
         <div class="table-row">
-          <div><span class="badge badge-setor">${esc(setorLabel(t.setor))}</span></div>
+          <div><span class="badge badge-setor">${esc(SETOR_LABEL[t.setor] || t.setor)}</span></div>
           <div style="font-weight:500">${esc(t.desc)}</div>
           <div style="color:var(--muted); font-size:0.8rem">${esc(t.author || '—')}</div>
           <div><span class="badge badge-${t.status}">${t.status}</span></div>
           <div class="actions">
-            <button class="btn btn-outline btn-sm" onclick="openReplyModal('${t.id}')"><i class="ti ti-message-2"></i> Responder${rc ? ' <span class="reply-badge">' + rc + '</span>' : ''}</button>
+            <button class="btn btn-outline btn-sm" onclick="openReplyModal('${t.id}')"><i class="ti ti-message-2"></i> Tratar${rc ? ' <span class="reply-badge">' + rc + '</span>' : ''}</button>
             ${t.status === 'pendente' ? `<button class="btn btn-primary btn-sm" onclick="updateStatus('${t.id}','analise')">Analisar</button>` : ''}
             ${t.status === 'analise' ? `<button class="btn btn-primary btn-sm" onclick="updateStatus('${t.id}','resolvido')">Resolver</button>` : ''}
             ${t.status === 'resolvido' ? `<span style="color:var(--success); font-size:0.8rem; font-weight:600">Concluído</span>` : ''}
@@ -398,9 +410,7 @@
       currentTab = tab;
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       el.classList.add('active');
-      document.getElementById('page-title').textContent = tab === 'geral'
-        ? 'Painel Geral de Pendências'
-        : 'Setor: ' + setorLabel(tab);
+      document.getElementById('page-title').textContent = tab === 'geral' ? 'Painel Geral de Pendências' : 'Setor: ' + (SETOR_LABEL[tab] || tab);
       render();
     }
 
@@ -421,7 +431,7 @@
       db.ref('tasks').push({
         setor: document.getElementById('task-setor').value,
         desc,
-        author: currentUser.displayName || currentUser.email,
+        author: (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')',
         status: 'pendente',
         date: new Date().toLocaleString('pt-BR')
       });
@@ -429,14 +439,15 @@
       closeNewModal();
     }
 
-    /* ---------- RESPOSTAS ---------- */
+    /* ---------- TRATAMENTO E TRANSFERÊNCIA ---------- */
     function openReplyModal(id) {
       replyTaskId = id;
       const t = tasks.find(x => x.id === id);
       if (!t) return;
-      document.getElementById('reply-setor-meta').textContent = 'Setor: ' + setorLabel(t.setor).toUpperCase() + ' · Status: ' + t.status.toUpperCase();
+      document.getElementById('reply-setor-meta').textContent = 'Setor Atual: ' + (SETOR_LABEL[t.setor] || t.setor).toUpperCase() + ' · Status: ' + t.status.toUpperCase();
       document.getElementById('reply-desc').textContent = t.desc;
       document.getElementById('reply-author-meta').textContent = 'Criado por ' + (t.author || '—') + (t.date ? ' em ' + t.date : '');
+      document.getElementById('transfer-sector-select').value = t.setor;
       document.getElementById('reply-input').value = '';
       renderReplyThread();
       document.getElementById('modal-reply').style.display = 'flex';
@@ -448,13 +459,43 @@
       replyTaskId = null;
     }
 
+    function transferTaskSector() {
+      if (!replyTaskId) return;
+      const newSector = document.getElementById('transfer-sector-select').value;
+      const t = tasks.find(x => x.id === replyTaskId);
+      if (!t) return;
+
+      if (t.setor === newSector) {
+        alert('Esta ocorrência já está neste setor.');
+        return;
+      }
+
+      const oldLabel = SETOR_LABEL[t.setor] || t.setor;
+      const newLabel = SETOR_LABEL[newSector] || newSector;
+      const authorName = (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')';
+
+      // Atualiza o setor no banco
+      db.ref('tasks/' + replyTaskId).update({ setor: newSector });
+
+      // Adiciona uma mensagem automática no histórico explicando a transferência
+      db.ref('tasks/' + replyTaskId + '/replies').push({
+        author: authorName,
+        text: `🔄 Transferiu a ocorrência do setor [${oldLabel}] para o setor [${newLabel}].`,
+        time: new Date().toLocaleString('pt-BR'),
+        ts: Date.now()
+      });
+
+      alert(`Ocorrência transferida com sucesso para ${newLabel}!`);
+      closeReplyModal();
+    }
+
     function renderReplyThread() {
       const t = tasks.find(x => x.id === replyTaskId);
       const thread = document.getElementById('reply-thread');
       if (!t) return;
       const replies = t.replies ? Object.entries(t.replies).map(([id, r]) => ({ ...r, id })).sort((a, b) => a.ts - b.ts) : [];
       if (!replies.length) {
-        thread.innerHTML = '<div class="reply-empty">Ainda não há respostas para esta pendência.</div>';
+        thread.innerHTML = '<div class="reply-empty">Ainda não há interações nesta ocorrência.</div>';
         return;
       }
       thread.innerHTML = replies.map(r => `
@@ -471,7 +512,7 @@
       const text = input.value.trim();
       if (!text || !replyTaskId) return;
       db.ref('tasks/' + replyTaskId + '/replies').push({
-        author: currentUser.displayName || currentUser.email,
+        author: (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')',
         text,
         time: new Date().toLocaleString('pt-BR'),
         ts: Date.now()
@@ -490,7 +531,7 @@
       const text = inp.value.trim();
       if (!text) return;
       db.ref('messages').push({
-        sender: currentUser.displayName || currentUser.email,
+        sender: (currentUser.displayName || currentUser.email) + ' (' + SETOR_LABEL[userSector] + ')',
         recipient: document.getElementById('chat-recipient').value,
         text,
         ts: Date.now(),
@@ -503,7 +544,7 @@
       const body = document.getElementById('chat-messages');
       body.innerHTML = messages.map(m => `
         <div class="msg">
-          <div style="font-size:0.7rem; color:var(--muted); margin-bottom:4px;"><strong>${esc(m.sender)}</strong> → ${esc(setorLabel(m.recipient))} · ${esc(m.time)}</div>
+          <div style="font-size:0.7rem; color:var(--muted); margin-bottom:4px;"><strong>${esc(m.sender)}</strong> → ${m.recipient === 'todos' ? 'Geral' : (SETOR_LABEL[m.recipient] || m.recipient)} · ${esc(m.time)}</div>
           <div>${esc(m.text)}</div>
         </div>
       `).join('');
