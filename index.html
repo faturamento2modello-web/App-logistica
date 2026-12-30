@@ -17,12 +17,17 @@
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
 
-    #login-screen { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 3000; }
-    .login-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; width: 380px; text-align: center; }
+    #login-screen { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 3000; overflow-y: auto; }
+    .login-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px 30px; width: 400px; max-width: 94vw; text-align: center; }
     .login-card h1 { font-size: 1.4rem; margin: 0 0 6px; color: var(--accent); }
-    .login-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
+    .login-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 22px; }
     .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-size: 0.95rem; font-weight: 600; cursor: pointer; }
     .google-btn:hover { background: var(--bg); }
+    .login-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.75rem; margin: 18px 0 14px; }
+    .login-divider::before, .login-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .login-input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 0.9rem; }
+    .login-btns { display: flex; gap: 8px; }
+    .login-btns button { flex: 1; padding: 10px; }
     .local-input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; font-size: 0.9rem; }
 
     #app { display: none; height: 100vh; }
@@ -41,7 +46,7 @@
     .stat-label { color: var(--muted); font-size: 0.8rem; }
     .stat-value { font-size: 1.5rem; font-weight: 700; }
     .card-list { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
-    .table-header, .table-row { display: grid; grid-template-columns: 110px 1fr 150px 110px 260px; padding: 15px 20px; align-items: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
+    .table-header, .table-row { display: grid; grid-template-columns: 120px 1fr 150px 110px 260px; padding: 15px 20px; align-items: center; border-bottom: 1px solid var(--border); font-size: 0.9rem; gap: 10px; }
     .table-header { background: var(--bg); font-weight: 600; color: var(--muted); font-size: 0.8rem; }
     .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; display: inline-block; }
     .badge-setor { background: #e0f2fe; color: #0369a1; }
@@ -67,7 +72,6 @@
     .modal-content label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .row-btns { display: flex; gap: 10px; }
 
-    /* Modal de resposta */
     .reply-modal { width: 560px; max-width: 94vw; max-height: 88vh; display: flex; flex-direction: column; }
     .reply-head { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
     .reply-desc { font-size: 1rem; font-weight: 600; margin: 6px 0; }
@@ -88,16 +92,23 @@
       <h1><i class="ti ti-building-store"></i> OpsFlow Logística</h1>
       <p>Gestão de pendências e SAC em tempo real</p>
 
-      <div id="google-login-box">
-        <button class="google-btn" id="google-login-btn">
-          <i class="ti ti-brand-google" style="font-size:20px; color:#4285F4;"></i> Entrar com Google
-        </button>
+      <button class="google-btn" id="google-login-btn">
+        <i class="ti ti-brand-google" style="font-size:20px; color:#4285F4;"></i> Entrar com Google
+      </button>
+
+      <div class="login-divider">ou entre com qualquer e-mail</div>
+
+      <input type="email" id="email-input" class="login-input" placeholder="seu@email.com" autocomplete="email">
+      <input type="password" id="password-input" class="login-input" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password">
+      <div class="login-btns">
+        <button class="btn btn-primary" onclick="emailLogin()">Entrar</button>
+        <button class="btn btn-outline" onclick="emailSignup()">Criar conta</button>
       </div>
 
       <div id="file-protocol-warning" style="display:none; margin-top:15px; text-align:left; border-top:1px solid var(--border); padding-top:15px;">
         <span style="font-size:0.8rem; color:var(--muted);">Para testar localmente (arquivo do computador):</span>
-        <input type="text" id="local-user-input" class="local-input" placeholder="Digite seu nome (ex: Operador Depósito)">
-        <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="localLogin()">Entrar sem Google</button>
+        <input type="text" id="local-user-input" class="local-input" placeholder="Digite seu nome (ex: Operador)">
+        <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="localLogin()">Entrar sem login</button>
       </div>
 
       <p id="login-error" style="color:var(--danger); margin-top:14px; font-size:0.8rem; display:none;"></p>
@@ -111,10 +122,9 @@
         <div class="logo"><i class="ti ti-building-store"></i> OpsFlow Logística</div>
         <div class="user-line">Usuário: <strong id="user-name">—</strong></div>
         <div class="nav-item active" data-tab="geral" onclick="switchTab('geral', this)"><i class="ti ti-dashboard"></i> Visão Geral</div>
-        <div class="nav-item" data-tab="deposito" onclick="switchTab('deposito', this)"><i class="ti ti-package"></i> Depósito</div>
-        <div class="nav-item" data-tab="logistica" onclick="switchTab('logistica', this)"><i class="ti ti-truck"></i> Logística / Rotas</div>
+        <div class="nav-item" data-tab="controladoria" onclick="switchTab('controladoria', this)"><i class="ti ti-shield-check"></i> Controladoria</div>
         <div class="nav-item" data-tab="faturamento" onclick="switchTab('faturamento', this)"><i class="ti ti-receipt"></i> Faturamento</div>
-        <div class="nav-item" data-tab="sac" onclick="switchTab('sac', this)"><i class="ti ti-headset"></i> SAC & Clientes</div>
+        <div class="nav-item" data-tab="sac" onclick="switchTab('sac', this)"><i class="ti ti-headset"></i> SAC</div>
         <div style="margin-top:auto; border-top:1px solid var(--border); padding-top:15px; display:flex; flex-direction:column; gap:8px;">
           <button class="btn btn-outline" onclick="toggleChatWindow()"><i class="ti ti-messages"></i> Chat Interno</button>
           <button class="btn btn-outline" onclick="logout()" style="color:var(--danger);"><i class="ti ti-logout"></i> Sair</button>
@@ -154,8 +164,7 @@
         <label style="font-size:0.75rem; color:var(--muted);">Enviar mensagem para:</label>
         <select id="chat-recipient" style="width:100%; padding:6px; margin-top:3px; border:1px solid var(--border); border-radius:6px;">
           <option value="todos">Todos (Geral)</option>
-          <option value="deposito">Setor: Depósito</option>
-          <option value="logistica">Setor: Logística</option>
+          <option value="controladoria">Setor: Controladoria</option>
           <option value="faturamento">Setor: Faturamento</option>
           <option value="sac">Setor: SAC</option>
         </select>
@@ -173,10 +182,9 @@
         <h3>Nova Ocorrência / Pendência</h3>
         <label>Setor Responsável</label>
         <select id="task-setor">
-          <option value="deposito">Depósito (Falta, Avaria, Validade)</option>
-          <option value="logistica">Logística (Rotas, Entregas)</option>
-          <option value="faturamento">Faturamento (Erros NF, Faturado Errado)</option>
-          <option value="sac">SAC (Atendimento Cliente)</option>
+          <option value="controladoria">Controladoria</option>
+          <option value="faturamento">Faturamento</option>
+          <option value="sac">SAC</option>
         </select>
         <label>Descrição do Problema</label>
         <textarea id="task-desc" rows="3" placeholder="Ex: NF 238916 - Bucha vegetal faltando 6 unidades..."></textarea>
@@ -187,7 +195,7 @@
       </div>
     </div>
 
-    <!-- Modal de resposta da pendência -->
+    <!-- Modal de resposta -->
     <div class="modal" id="modal-reply">
       <div class="modal-content reply-modal">
         <div class="reply-head">
@@ -227,6 +235,8 @@
     const auth = firebase.auth();
     const db = firebase.database();
 
+    const SETOR_LABEL = { controladoria: 'Controladoria', faturamento: 'Faturamento', sac: 'SAC', deposito: 'Controladoria', logistica: 'Logística' };
+
     let currentUser = null;
     let currentTab = 'geral';
     let tasks = [];
@@ -239,6 +249,57 @@
       document.getElementById('file-protocol-warning').style.display = 'block';
     }
 
+    function showLoginError(msg) {
+      const el = document.getElementById('login-error');
+      el.style.display = 'block';
+      el.textContent = msg;
+    }
+
+    function loginErrorMessage(err) {
+      switch (err.code) {
+        case 'auth/operation-not-allowed':
+          return 'Login por e-mail não ativado. Ative em Firebase → Authentication → Método de login → E-mail/senha.';
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+        case 'auth/user-not-found':
+          return 'E-mail ou senha incorretos.';
+        case 'auth/email-already-in-use':
+          return 'Este e-mail já possui conta. Clique em "Entrar".';
+        case 'auth/weak-password':
+          return 'Senha muito curta (mínimo 6 caracteres).';
+        case 'auth/invalid-email':
+          return 'E-mail inválido.';
+        case 'auth/unauthorized-domain':
+          return 'Domínio não autorizado no Firebase (Authentication → Configurações → Domínios autorizados).';
+        default:
+          return 'Erro: ' + err.message;
+      }
+    }
+
+    async function emailLogin() {
+      const email = document.getElementById('email-input').value.trim();
+      const pw = document.getElementById('password-input').value;
+      if (!email || !pw) return showLoginError('Preencha e-mail e senha.');
+      try {
+        await auth.signInWithEmailAndPassword(email, pw);
+      } catch (err) {
+        showLoginError(loginErrorMessage(err));
+      }
+    }
+
+    async function emailSignup() {
+      const email = document.getElementById('email-input').value.trim();
+      const pw = document.getElementById('password-input').value;
+      if (!email || !pw) return showLoginError('Preencha e-mail e senha.');
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, pw);
+        await cred.user.updateProfile({ displayName: email.split('@')[0] });
+        document.getElementById('user-name').textContent = email.split('@')[0];
+      } catch (err) {
+        showLoginError(loginErrorMessage(err));
+      }
+    }
+
     function localLogin() {
       const name = document.getElementById('local-user-input').value.trim() || 'Operador Logística';
       currentUser = { displayName: name, email: name.toLowerCase().replace(/\s+/g,'') + '@local' };
@@ -247,19 +308,11 @@
 
     document.getElementById('google-login-btn').addEventListener('click', () => {
       if (window.location.protocol === 'file:') {
-        alert('O Google não permite login abrindo o arquivo direto do disco (file://).\nUse a opção "Entrar sem Google" abaixo ou acesse via Render (http/https).');
+        alert('O Google não permite login abrindo o arquivo direto do disco (file://).\nUse a opção "Entrar sem login" abaixo ou acesse via Render (http/https).');
         return;
       }
       const provider = new firebase.auth.GoogleAuthProvider();
-      auth.signInWithPopup(provider).catch(err => {
-        const el = document.getElementById('login-error');
-        el.style.display = 'block';
-        if (err.code === 'auth/unauthorized-domain') {
-          el.textContent = 'Domínio não autorizado. Adicione o endereço em Authentication → Configurações → Domínios autorizados.';
-        } else {
-          el.textContent = 'Erro de login: ' + err.message;
-        }
-      });
+      auth.signInWithPopup(provider).catch(err => showLoginError(loginErrorMessage(err)));
     });
 
     function logout() {
@@ -304,12 +357,12 @@
       });
     }
 
-    function replyCount(t) {
-      return t.replies ? Object.keys(t.replies).length : 0;
-    }
+    function normSetor(s) { return s === 'deposito' ? 'controladoria' : s; }
+    function setorLabel(s) { return SETOR_LABEL[s] || s; }
+    function replyCount(t) { return t.replies ? Object.keys(t.replies).length : 0; }
 
     function render() {
-      const list = currentTab === 'geral' ? tasks : tasks.filter(t => t.setor === currentTab);
+      const list = currentTab === 'geral' ? tasks : tasks.filter(t => normSetor(t.setor) === currentTab);
       const p = tasks.filter(t => t.status === 'pendente').length;
       const a = tasks.filter(t => t.status === 'analise').length;
       const r = tasks.filter(t => t.status === 'resolvido').length;
@@ -322,7 +375,7 @@
         const rc = replyCount(t);
         return `
         <div class="table-row">
-          <div><span class="badge badge-setor">${esc(t.setor)}</span></div>
+          <div><span class="badge badge-setor">${esc(setorLabel(t.setor))}</span></div>
           <div style="font-weight:500">${esc(t.desc)}</div>
           <div style="color:var(--muted); font-size:0.8rem">${esc(t.author || '—')}</div>
           <div><span class="badge badge-${t.status}">${t.status}</span></div>
@@ -345,7 +398,9 @@
       currentTab = tab;
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       el.classList.add('active');
-      document.getElementById('page-title').textContent = tab === 'geral' ? 'Painel Geral de Pendências' : 'Setor: ' + tab.charAt(0).toUpperCase() + tab.slice(1);
+      document.getElementById('page-title').textContent = tab === 'geral'
+        ? 'Painel Geral de Pendências'
+        : 'Setor: ' + setorLabel(tab);
       render();
     }
 
@@ -374,12 +429,12 @@
       closeNewModal();
     }
 
-    /* ---------- RESPOSTAS DA PENDÊNCIA ---------- */
+    /* ---------- RESPOSTAS ---------- */
     function openReplyModal(id) {
       replyTaskId = id;
       const t = tasks.find(x => x.id === id);
       if (!t) return;
-      document.getElementById('reply-setor-meta').textContent = 'Setor: ' + t.setor.toUpperCase() + ' · Status: ' + t.status.toUpperCase();
+      document.getElementById('reply-setor-meta').textContent = 'Setor: ' + setorLabel(t.setor).toUpperCase() + ' · Status: ' + t.status.toUpperCase();
       document.getElementById('reply-desc').textContent = t.desc;
       document.getElementById('reply-author-meta').textContent = 'Criado por ' + (t.author || '—') + (t.date ? ' em ' + t.date : '');
       document.getElementById('reply-input').value = '';
@@ -414,8 +469,7 @@
     function sendReply() {
       const input = document.getElementById('reply-input');
       const text = input.value.trim();
-      if (!text) return;
-      if (!replyTaskId) return;
+      if (!text || !replyTaskId) return;
       db.ref('tasks/' + replyTaskId + '/replies').push({
         author: currentUser.displayName || currentUser.email,
         text,
@@ -425,7 +479,7 @@
       input.value = '';
     }
 
-    /* ---------- CHAT INTERNO ---------- */
+    /* ---------- CHAT ---------- */
     function toggleChatWindow() {
       const box = document.getElementById('chat-box');
       box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
@@ -449,7 +503,7 @@
       const body = document.getElementById('chat-messages');
       body.innerHTML = messages.map(m => `
         <div class="msg">
-          <div style="font-size:0.7rem; color:var(--muted); margin-bottom:4px;"><strong>${esc(m.sender)}</strong> → ${esc(m.recipient)} · ${esc(m.time)}</div>
+          <div style="font-size:0.7rem; color:var(--muted); margin-bottom:4px;"><strong>${esc(m.sender)}</strong> → ${esc(setorLabel(m.recipient))} · ${esc(m.time)}</div>
           <div>${esc(m.text)}</div>
         </div>
       `).join('');
